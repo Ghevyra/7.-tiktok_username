@@ -1,0 +1,5 @@
+Taruh file lagu ulang tahun kamu di sini, contoh:
+lagu-ultah.mp3
+
+Terus buka js/config.js, cari bagian "cassette", ganti musicFile jadi nama file kamu:
+musicFile: "music/lagu-ultah.mp3"

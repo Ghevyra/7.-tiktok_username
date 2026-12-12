@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Happy Birthday 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="phone-stage">
+  <div class="app" id="app">
+
+    <!-- ============ SLIDE 1 — PASSCODE LOCK ============ -->
+    <section class="slide active" id="slide-1" data-slide="1">
+      <div class="lock-avatar-wrap">
+        <img class="lock-avatar" id="lockAvatar" src="" alt="foto">
+      </div>
+      <h1 class="lock-title" id="lockTitle"></h1>
+      <p class="lock-subtitle" id="lockSubtitle"></p>
+
+      <div class="pin-dots" id="pinDots">
+        <span class="pin-dot" data-i="0">✳</span>
+        <span class="pin-dot" data-i="1">✳</span>
+        <span class="pin-dot" data-i="2">✳</span>
+        <span class="pin-dot" data-i="3">✳</span>
+      </div>
+
+      <div class="numpad">
+        <button class="num-btn" data-num="1">1</button>
+        <button class="num-btn" data-num="2">2</button>
+        <button class="num-btn" data-num="3">3</button>
+        <button class="num-btn" data-num="4">4</button>
+        <button class="num-btn" data-num="5">5</button>
+        <button class="num-btn" data-num="6">6</button>
+        <button class="num-btn" data-num="7">7</button>
+        <button class="num-btn" data-num="8">8</button>
+        <button class="num-btn num-del" data-num="del">⌫</button>
+        <button class="num-btn" data-num="9">9</button>
+        <button class="num-btn" data-num="0">0</button>
+        <div></div>
+      </div>
+
+      <button class="open-btn" id="openBtn">OPEN</button>
+      <p class="pin-error" id="pinError"></p>
+    </section>
+
+    <!-- ============ SLIDE 2 — PHOTOBOOTH STRIP ============ -->
+    <section class="slide" id="slide-2" data-slide="2">
+      <div class="deco-bg gingham"></div>
+      <h1 class="pb-greeting" id="pbGreeting"></h1>
+      <h2 class="pb-subgreeting" id="pbSubGreeting"></h2>
+      <div class="pb-slot">
+        <div class="pb-strip" id="pbStrip">
+          <img class="pb-photo" id="pbPhoto1" src="" alt="">
+          <img class="pb-photo" id="pbPhoto2" src="" alt="">
+          <img class="pb-photo" id="pbPhoto3" src="" alt="">
+        </div>
+      </div>
+      <button class="next-fab" data-next>→</button>
+    </section>
+
+    <!-- ============ SLIDE 3 — SPECIAL DAY ============ -->
+    <section class="slide" id="slide-3" data-slide="3">
+      <div class="deco-bg cream"></div>
+      <h1 class="special-text">
+        <span class="sd-line" id="sdLine1"></span>
+        <span class="sd-line" id="sdLine2"></span>
+        <span class="sd-line sd-line-cause" id="sdLine3"></span>
+      </h1>
+      <div class="sd-icons">
+        <img class="sd-bear float-anim" src="images/bear.svg" alt="">
+        <img class="sd-star spin-anim" src="images/star.svg" alt="">
+        <img class="sd-cherry sway-anim" src="images/cherry.svg" alt="">
+      </div>
+      <img class="sd-bunting" src="images/bunting.svg" alt="">
+      <button class="next-fab" data-next>→</button>
+    </section>
+
+    <!-- ============ SLIDE 4 — IT'S YOUR BIRTHDAY ============ -->
+    <section class="slide" id="slide-4" data-slide="4">
+      <div class="deco-bg cream-frame"></div>
+      <img class="bi-star" src="images/star.svg" alt="">
+      <img class="bi-cherry" src="images/cherry.svg" alt="">
+      <img class="bi-bear" src="images/bear.svg" alt="">
+      <h1 class="bi-heading" id="biHeading"></h1>
+      <div class="bi-cake-wrap">
+        
+        <div class="bi-cake">
+          <img src="images/mini-cake-1.png" alt="">
+        </div>
+      </div>
+      <p class="bi-subtext" id="biSubtext"></p>
+      <button class="tap-btn" id="tapHereBtn"></button>
+    </section>
+
+    <!-- ============ SLIDE 5 — HAT OFFER ============ -->
+    <section class="slide" id="slide-5" data-slide="5">
+      <div class="deco-bg cream-frame"></div>
+      <img class="star-corner" src="images/star.svg" alt="">
+      <img class="bear-corner" src="images/bear.svg" alt="">
+      <div class="chat-row">
+        <div class="bubble" id="hatOfferBubble"></div>
+        <img class="sender-face" id="hatOfferFace" src="" alt="">
+      </div>
+      <img class="big-hat float-anim" src="images/party_hat_large.png" alt="">
+      <button class="done-btn" id="hatOfferDone"></button>
+    </section>
+
+    <!-- ============ SLIDE 6 — HAT ON ============ -->
+    <section class="slide" id="slide-6" data-slide="6">
+      <div class="deco-bg cream-frame"></div>
+      <img class="star-corner" src="images/star.svg" alt="">
+      <img class="bear-corner" src="images/bear.svg" alt="">
+      <div class="chat-row">
+        <div class="bubble" id="hatOnBubble"></div>
+        <img class="sender-face" id="hatOnFace" src="" alt="">
+      </div>
+      <div class="face-hat-wrap">
+        
+        <img class="hat-on-photo" id="hatOnPhoto" src="guy_with_hat.png" alt="">
+      </div>
+      <button class="done-btn" id="hatOnDone"></button>
+    </section>
+
+    <!-- ============ SLIDE 7 — MAKE A WISH ============ -->
+    <section class="slide" id="slide-7" data-slide="7">
+      <div class="deco-bg cream-frame"></div>
+      <img class="star-corner" src="images/star.svg" alt="">
+      <img class="bear-corner" src="images/bear.svg" alt="">
+      <div class="chat-row">
+        <div class="bubble" id="wishBubble"></div>
+        <img class="sender-face" id="wishFace" src="" alt="">
+      </div>
+      <div class="bi-cake-wrap">
+        <div class="bi-cake">
+          <img src="images/mini-cake-1.png" alt="">
+        </div>
+      </div>
+      <button class="done-btn" id="wishDone"></button>
+    </section>
+
+    <!-- ============ SLIDE 8 — PLAY & BLOW ============ -->
+    <section class="slide" id="slide-8" data-slide="8">
+      <div class="deco-bg cream-frame"></div>
+      <img class="star-corner" src="images/star.svg" alt="">
+      <img class="bear-corner" src="images/bear.svg" alt="">
+      <div class="chat-row">
+        <div class="bubble" id="blowBubble"></div>
+        <img class="sender-face" id="blowFace" src="" alt="">
+      </div>
+      <button class="play-circle" id="playSongBtn">▶</button>
+      <div class="bi-cake-wrap">
+        <div class="bi-cake">
+          <img src="images/mini-cake-1.png" alt="">
+        </div>
+      </div>
+      <button class="done-btn" id="blowDone"></button>
+    </section>
+
+    <!-- ============ SLIDE 9 — SURPRISE CONFETTI ============ -->
+    <section class="slide" id="slide-9" data-slide="9">
+      <div class="deco-bg cream-frame"></div>
+      <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+      <div class="chat-row">
+        <div class="bubble" id="surpriseBubble"></div>
+        <img class="sender-face" id="surpriseFace" src="" alt="">
+      </div>
+      <div class="bi-cake-wrap">
+        
+        <div class="bi-cake">
+          <img src="images/mini-cake-1.png" alt="">
+        </div>
+      </div>
+      <button class="done-btn" id="surpriseDone"></button>
+    </section>
+
+    <!-- ============ SLIDE 10 — GIFT TEASER ============ -->
+    <section class="slide" id="slide-10" data-slide="10">
+      <div class="deco-bg cream-frame"></div>
+      <div class="chat-row chat-row-solo">
+        <div class="bubble" id="giftTeaserBubble"></div>
+      </div>
+      
+      <!-- Pakai 1 gambar utuh girl.png di tengah -->
+      <div class="girl-teaser-wrap">
+        <img class="girl-teaser-img" src="images/girl.png" alt="Girl with Gift">
+      </div>
+
+      <button class="done-btn" id="giftTeaserDone"></button>
+    </section>
+
+    <!-- ============ SLIDE 11 — OPEN GIFT ============ -->
+    <section class="slide" id="slide-11" data-slide="11">
+      <div class="deco-bg cream-frame"></div>
+      
+      <!-- Stiker/Dekorasi Pojok Biar Tambah Aesthetic -->
+      <img class="star-corner" src="images/star.svg" alt="">
+      <img class="bear-corner" src="images/bear.svg" alt="">
+
+      <div class="gift-container">
+        <p class="gift-hint">tap the box to open 🧸</p>
+        <div class="gift-box-stage" id="giftBoxStage">
+          <img class="gift-box-img float-anim" id="giftBoxImg" src="images/gift.png" alt="Gift Box">
+        </div>
+      </div>
+
+      <button class="done-btn gift-btn" id="giftOpenBtn"></button>
+    </section>
+
+    <!-- ============ SLIDE 12 — CASSETTE MUSIC ============ -->
+    <section class="slide" id="slide-12" data-slide="12">
+      <div class="deco-bg scallop-frame">
+        <p class="cassette-title" id="cassetteTitle"></p>
+        <img class="cassette-img" id="cassetteImg" src="images/cassette.svg" alt="">
+        <img class="cassette-tiger" src="images/tiger.svg" alt="">
+      </div>
+      <audio id="bgMusic" loop></audio>
+      <!-- TAMBAHKAN BARIS INI KALO BELUM: -->
+      <button class="next-fab" data-next>→</button>
+    </section>
+
+    <!-- ============ SLIDE 13 — SURAT / LETTER ============ -->
+    <section class="slide" id="slide-13" data-slide="13">
+      <div class="deco-bg letter-frame">
+        <div class="letter-top-frame">
+          <img class="cassette-tiger small" src="images/tiger.svg" alt="">
+        </div>
+        <div class="letter-body-bg">
+          <!-- Hiasan ikon atas (hanya 1 agar tidak bertumpuk/nabrak) -->
+          <img class="letter-cat" src="images/bear.svg" alt="">
+          
+          <div class="letter-photo-wrap">
+            <img class="letter-photo" id="letterPhoto" src="" alt="">
+          </div>
+          
+          <!-- Menggunakan class baru agar tidak absolute menabrak teks lain -->
+          <div class="letter-age-badge" id="letterAge"></div>
+
+          <h2 class="letter-greeting" id="letterGreeting"></h2>
+          <p class="letter-text" id="letterBody"></p>
+        </div>
+      </div>
+      <button class="next-fab" data-next>→</button>
+    </section>
+
+    <!-- ============ SLIDE 14 — GALERI ============ -->
+    <section class="slide" id="slide-14" data-slide="14">
+      <div class="deco-bg stripes-frame">
+        <div class="gallery-head">
+          <p class="gallery-love" id="galleryHeading"></p>
+          <p class="gallery-sub" id="gallerySub"></p>
+          <img class="gallery-sunnies" src="images/star.svg" alt="">
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <p class="gallery-caption" id="galleryCaption"></p>
+      </div>
+      <button class="next-fab" data-next>→</button>
+    </section>
+
+    <!-- ============ SLIDE 15 — CLOSING ============ -->
+    <section class="slide" id="slide-15" data-slide="15">
+      <div class="deco-bg closing-frame">
+        <img class="ribbon-bow" src="images/ribbon-bow.svg" alt="">
+        <div class="closing-photo-wrap">
+          <img class="closing-photo" id="closingPhoto" src="" alt="">
+        </div>
+        <div class="closing-hearts"></div>
+        <div class="closing-text-badge">
+          <p id="closingText"></p>
+        </div>
+      </div>
+
+      <!-- Tombol Restart Aesthetic Bulat di Kanan Bawah -->
+      <button class="next-fab restart-fab" id="restartBtn" title="Ulang dari awal">↺</button>
+    </section>
+
+  </div>
+
+  <div class="progress-dots" id="progressDots"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+/* =========================================================================
+   STYLE.CSS — RESPONSIVE & MOBILE-FIRST FIXED VERSION
+   ========================================================================= */
+
+:root {
+  --cream: #FBF4E4;
+  --cream-2: #F7EBCB;
+  --gingham-yellow: #F3D98B;
+  --navy-text: #2E3A55;
+  --blue-soft: #AFC9E8;
+  --blue-line: #7C9DC7;
+  --pink-soft: #F4B9C7;
+  --pink-line: #D98BA0;
+  --lilac: #C9C3EA;
+  --gold: #FFD84D;
+  --gold-line: #E8A800;
+  --font-hand: 'Patrick Hand', cursive;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+* { 
+  box-sizing: border-box; 
+  margin: 0; 
+  padding: 0; 
+}
+
+html, body {
+  height: 100%;
+  width: 100vw;
+  background: #d8dce6;
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img { 
+  max-width: 100%; 
+  display: block; 
+  user-select: none; 
+  -webkit-user-drag: none; 
+}
+
+button { 
+  font-family: var(--font-body); 
+  cursor: pointer; 
+  border: none; 
+}
+
+/* ---------- PHONE STAGE (RESPONSIVE VIEWPORT) ---------- */
+.phone-stage {
+  height: 100vh;
+  height: 100dvh; /* Mendukung Dynamic Viewport Height di Chrome & Safari Mobile */
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 12px;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  max-height: 860px;
+  background: var(--cream);
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  border-radius: 28px;
+}
+
+@media (max-width: 480px) {
+  .phone-stage {
+    padding: 0;
+  }
+  .app {
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+}
+
+.progress-dots {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 300px;
+  margin-top: 8px;
+}
+.progress-dots span {
+  width: 6px; 
+  height: 6px; 
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  transition: background .3s;
+}
+.progress-dots span.active { 
+  background: #fff; 
+}
+
+/* ---------- SLIDE BASE ---------- */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  padding: 20px 16px 75px 16px; /* Padding bawah menyisakan ruang aman untuk tombol Next/FAB */
+}
+.slide.active { 
+  display: flex; 
+}
+
+.deco-bg { 
+  position: absolute; 
+  inset: 0; 
+  z-index: 0; 
+}
+.deco-bg.gingham {
+  background:
+    repeating-linear-gradient(90deg, rgba(243,217,139,0.5) 0 24px, transparent 24px 48px),
+    repeating-linear-gradient(0deg, rgba(243,217,139,0.5) 0 24px, transparent 24px 48px),
+    var(--cream);
+}
+.deco-bg.cream { background: var(--cream); }
+.deco-bg.cream-frame { background: var(--cream-2); }
+.deco-bg.scallop-frame, .deco-bg.letter-frame, .deco-bg.stripes-frame, .deco-bg.closing-frame {
+  position: absolute; 
+  inset: 0; 
+  z-index: 0;
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+}
+
+/* =========================================================================
+   SLIDE 1 — PASSCODE LOCK
+   ========================================================================= */
+#slide-1 { 
+  justify-content: center; 
+  padding: 16px; 
+  gap: 6px; 
+}
+
+.lock-avatar-wrap {
+  width: 70px; 
+  height: 70px;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  animation: dropIn .6s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+
+.lock-avatar { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lock-title { font-family: var(--font-hand); font-size: 22px; color: var(--navy-text); margin: 0; }
+.lock-subtitle { font-size: 11px; letter-spacing: 2px; color: #9aa3b8; font-weight: 600; }
+
+.pin-dots { display: flex; gap: 10px; margin: 8px 0; }
+.pin-dot {
+  width: 40px; 
+  height: 40px; 
+  border-radius: 12px;
+  border: 2px solid var(--blue-line, #8e9ff5);
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  font-size: 18px; 
+  color: transparent; 
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+.pin-dot.filled { 
+  background: var(--blue-soft, #738bfd) !important; 
+  border-color: var(--blue-soft, #738bfd) !important;
+  color: #ffffff !important;
+  transform: scale(1.05); 
+}
+.pin-dots.shake { animation: shakeX .45s; }
+.pin-dot.wrong { border-color: #E4453A !important; background: #FBD9D6 !important; color: #E4453A !important; }
+
+.numpad { display: grid; grid-template-columns: repeat(3, 58px); gap: 10px; margin-top: 4px; }
+.num-btn {
+  width: 58px; 
+  height: 58px; 
+  border-radius: 50%;
+  background: var(--blue-soft); 
+  color: #fff; 
+  font-size: 20px; 
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--blue-line); 
+  transition: transform .08s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.num-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--blue-line); }
+.num-del { background: #E7ECF3; color: var(--blue-line); box-shadow: 0 3px 0 #c9d2e0; font-size: 16px; }
+
+.open-btn {
+  margin-top: 10px; 
+  width: 80%; 
+  max-width: 220px; 
+  padding: 10px; 
+  border-radius: 25px;
+  background: var(--blue-soft); 
+  color: #fff; 
+  font-family: var(--font-hand); 
+  font-size: 18px; 
+  letter-spacing: 2px;
+  box-shadow: 0 3px 0 var(--blue-line); 
+  transition: transform .08s; 
+  flex-shrink: 0;
+}
+.open-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--blue-line); }
+#slide-1.exit-unlock { animation: unlockZoom .6s ease forwards; }
+
+/* =========================================================================
+   SLIDE 2 — PHOTOBOOTH STRIP
+   ========================================================================= */
+#slide-2 { justify-content: flex-start; padding-top: 30px; gap: 8px; }
+.pb-greeting { font-family: var(--font-hand); font-size: 24px; color: var(--navy-text); z-index: 1; text-align: center; }
+.pb-subgreeting { font-family: var(--font-hand); font-size: 20px; color: var(--navy-text); z-index: 1; margin-bottom: 15px; text-align: center; }
+
+.pb-slot {
+  width: 180px; 
+  height: 20px; 
+  background: #fff; 
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12); 
+  z-index: 2; 
+  position: relative; 
+  overflow: visible;
+}
+.pb-strip {
+  position: absolute; 
+  top: 0; 
+  left: 50%; 
+  transform: translateX(-50%); 
+  width: 160px;
+  display: flex; 
+  flex-direction: column; 
+  gap: 8px; 
+  padding: 12px 8px;
+  background: repeating-linear-gradient(45deg, #FBE6A0 0 10px, #F7D874 10px 20px);
+  border: 3px dashed #E8A800; 
+  border-radius: 6px; 
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.1s cubic-bezier(.22,.9,.3,1);
+}
+#slide-2.photos-in .pb-strip { clip-path: inset(0 0 0% 0); }
+.pb-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; border: 3px solid #fff; border-radius: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+
+/* =========================================================================
+   SLIDE 3 — SPECIAL DAY
+   ========================================================================= */
+#slide-3 { 
+  justify-content: center; 
+  align-items: center; 
+}
+
+#slide-3 .special-text { 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  font-family: var(--font-hand); 
+  font-size: 26px; 
+  color: var(--navy-text); 
+  z-index: 2; 
+  text-align: center; 
+  gap: 4px; 
+  margin-bottom: 15px;
+}
+
+#slide-3 .sd-line-cause { font-size: 20px; }
+
+#slide-3 .sd-icons { 
+  display: flex; 
+  gap: 16px; 
+  align-items: center; 
+  justify-content: center;
+  z-index: 2; 
+}
+
+#slide-3 .sd-bear { width: 65px; height: auto; }
+#slide-3 .sd-star { width: 32px; height: auto; }
+#slide-3 .sd-cherry { width: 42px; height: auto; }
+
+#slide-3 .sd-bunting { 
+  position: absolute; 
+  bottom: 0; 
+  left: 0;
+  width: 100%; 
+  z-index: 1; 
+  opacity: .95; 
+  pointer-events: none;
+}
+
+/* =========================================================================
+   SLIDE 4 — IT'S YOUR BIRTHDAY
+   ========================================================================= */
+#slide-4 { justify-content: center; gap: 12px; }
+.bi-heading { font-family: var(--font-hand); font-size: 28px; color: var(--navy-text); text-align: center; z-index: 1; line-height: 1.2; }
+.bi-star { position: absolute; top: 30px; left: 20px; width: 32px; z-index: 1; }
+.bi-cherry { position: absolute; top: 80px; right: 20px; width: 38px; z-index: 1; }
+.bi-bear { position: absolute; bottom: 80px; left: 10px; width: 45px; z-index: 1; }
+
+.bi-cake-wrap { position: relative; width: 180px; margin: 10px 0; z-index: 1; }
+.bi-cake { width: 100%; position: relative; display: flex; justify-content: center; }
+.bi-cake img { max-width: 120px; height: auto; }
+
+.bi-subtext { font-family: var(--font-hand); font-size: 18px; color: var(--navy-text); z-index: 1; text-align: center; }
+
+.tap-btn, .done-btn {
+  z-index: 5; 
+  margin-top: 15px;
+  background: var(--lilac); 
+  color: #fff;
+  font-family: var(--font-hand); 
+  font-size: 18px; 
+  letter-spacing: 1px;
+  padding: 10px 32px; 
+  border-radius: 30px;
+  box-shadow: 0 4px 0 #a49dd6; 
+  transition: transform .08s; 
+  flex-shrink: 0;
+}
+.tap-btn:active, .done-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #a49dd6; }
+
+/* =========================================================================
+   SLIDES 5–9 — CHAT SEQUENCE
+   ========================================================================= */
+#slide-5, #slide-6, #slide-7, #slide-8, #slide-9 {
+  justify-content: center;
+  gap: 12px;
+}
+
+.star-corner { position: absolute; bottom: 80px; left: 20px; width: 32px; z-index: 1; animation: gentleSpin 6s linear infinite; }
+.bear-corner { position: absolute; top: 40px; right: 14px; width: 40px; z-index: 1; opacity: .9; }
+
+.chat-row { display: flex; align-items: flex-start; justify-content: flex-end; width: 100%; max-width: 320px; gap: 8px; z-index: 2; position: relative; }
+.chat-row-solo { justify-content: center; }
+.bubble {
+  background: #fff; 
+  border: 2px solid #2E3A55;
+  border-radius: 18px 18px 4px 18px;
+  padding: 10px 14px; 
+  font-family: var(--font-hand); 
+  font-size: 15px;
+  line-height: 1.35; 
+  color: var(--navy-text);
+  white-space: pre-line; 
+  max-width: 220px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.06);
+  transform-origin: bottom right;
+  animation: bubbleIn .45s cubic-bezier(.34,1.56,.64,1) both;
+}
+.sender-face { 
+  width: 65px;      /* Diperbesar dari 45px supaya lebih keliatan jelas */
+  height: 65px; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  margin-top: 4px; 
+  flex-shrink: 0; 
+  border: 2px solid #fff; /* Ditambah border putih tipis biar makin manis */
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15); /* Tambah efek bayangan halus */
+  animation: dropIn .5s ease .1s both; 
+}
+
+/* Slide 5 */
+.big-hat { width: 120px; height: auto; margin-top: 10px; z-index: 1; flex-shrink: 0; }
+
+/* Slide 6 */
+.face-hat-wrap { position: relative; width: 140px; margin-top: 10px; z-index: 1; }
+.hat-on-photo { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+
+/* Slide 8 */
+.play-circle {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--blue-soft); color: #fff; font-size: 18px;
+  margin-top: 4px; z-index: 1; box-shadow: 0 4px 0 var(--blue-line);
+  transition: transform .08s; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.play-circle.playing { animation: pulse 1s ease-in-out infinite; }
+.play-circle:active { transform: translateY(3px); }
+
+/* Slide 9 */
+.confetti-canvas { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+/* =========================================================================
+   SLIDE 10 — GIRL TEASER
+   ========================================================================= */
+#slide-10 {
+  justify-content: center;
+  gap: 15px;
+}
+
+#slide-10 .girl-teaser-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  z-index: 2;
+}
+
+#slide-10 .girl-teaser-img {
+  width: 140px; 
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.12));
+}
+
+/* =========================================================================
+   SLIDE 11 — OPEN GIFT
+   ========================================================================= */
+#slide-11 { 
+  justify-content: center; 
+  background: var(--cream-2);
+  gap: 15px;
+}
+
+.gift-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.gift-hint {
+  font-family: var(--font-hand);
+  font-size: 16px;
+  color: var(--navy-text);
+  letter-spacing: 1px;
+  opacity: 0.85;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.gift-box-img { 
+  width: 150px; 
+  height: auto;
+  filter: drop-shadow(0 10px 20px rgba(124, 157, 199, 0.25));
+  transition: transform 0.4s ease; 
+}
+
+#slide-11 #giftOpenBtn, #slide-11 .gift-btn {
+  z-index: 5;
+  flex-shrink: 0;
+  box-shadow: 0 4px 0 var(--pink-line);
+  background: var(--pink-soft);
+}
+
+/* =========================================================================
+   SLIDE 12 — CASSETTE
+   ========================================================================= */
+.scallop-frame {
+  justify-content: center; 
+  gap: 20px;
+  background: #FBF7EE;
+  padding: 20px;
+}
+.scallop-frame::before {
+  content: ""; 
+  position: absolute; 
+  inset: 16px;
+  border: 3px solid #B7D9BE;
+  border-radius: 20px;
+  -webkit-mask: radial-gradient(circle 8px at 0 12px, transparent 98%, #000) 0 0/24px 24px;
+}
+.cassette-title { font-family: var(--font-hand); font-size: 20px; text-align: center; color: var(--navy-text); z-index: 1; }
+.cassette-img { width: 170px; z-index: 1; transition: transform .3s; cursor: pointer; }
+.cassette-img.spin { animation: cassetteSpin 2s linear infinite; }
+.cassette-tiger { width: 80px; z-index: 1; }
+.cassette-tiger.small { width: 45px; }
+
+/* =========================================================================
+   SLIDE 13 — LETTER (FIXED LAYOUT & NO OVERLAP)
+   ========================================================================= */
+.letter-frame { background: #FBF7EE; padding: 0; }
+.letter-top-frame {
+  height: 60px; 
+  width: 100%; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  border-bottom: 3px solid #B7D9BE;
+}
+.letter-body-bg {
+  flex: 1; 
+  width: 100%; 
+  overflow-y: auto;
+  background: var(--blue-soft); 
+  border-radius: 22px 22px 0 0;
+  margin-top: -10px; 
+  padding: 24px 16px 40px;
+  position: relative; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 12px; 
+  text-align: center;
+}
+
+/* Hiasan kucing/bear atas diatur agar rapi tunggal */
+.letter-cat { 
+  position: relative; 
+  top: 0;
+  width: 42px; 
+  background: #fff; 
+  border-radius: 50%; 
+  padding: 4px; 
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: -4px;
+}
+
+.letter-photo-wrap { 
+  width: 85px; 
+  height: 85px; 
+  border-radius: 50%; 
+  overflow: hidden; 
+  border: 3px solid #fff; 
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+  margin-top: 2px; 
+}
+.letter-photo { width: 100%; height: 100%; object-fit: cover; }
+
+/* Wadah teks umur "This little girl..." agar posisinya aman di bawah foto */
+.letter-age-badge {
+  font-family: var(--font-hand);
+  font-size: 15px;
+  color: var(--navy-text);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin: 4px 0;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  text-align: center;
+  max-width: 240px;
+}
+
+.letter-greeting { 
+  font-family: var(--font-hand); 
+  font-size: 20px; 
+  color: var(--navy-text); 
+  margin-top: 4px; 
+}
+
+.letter-text { 
+  font-size: 13px; 
+  color: var(--navy-text); 
+  line-height: 1.5; 
+  white-space: pre-line; 
+  max-width: 260px; 
+}
+
+/* =========================================================================
+   SLIDE 14 — GALLERY
+   ========================================================================= */
+.stripes-frame {
+  background: repeating-linear-gradient(90deg, #E4EEFA 0 22px, #fff 22px 44px);
+  padding: 20px 16px; 
+  overflow-y: auto; 
+  align-items: center;
+}
+.gallery-head { text-align: center; margin-bottom: 10px; position: relative; width: 100%; }
+.gallery-love { font-size: 12px; color: var(--navy-text); font-weight: 600; }
+.gallery-sub { font-family: var(--font-hand); font-size: 18px; color: #E4453A; }
+.gallery-sunnies { display: none; }
+.gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 280px; }
+.gallery-grid img {
+  width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1); opacity: 0; transform: translateY(16px) scale(.9);
+}
+.gallery-grid img.in { animation: popIn .5s cubic-bezier(.34,1.56,.64,1) forwards; }
+.gallery-caption { font-size: 12px; color: var(--navy-text); text-align: center; margin-top: 10px; max-width: 260px; line-height: 1.4; }
+
+/* =========================================================================
+   SLIDE 15 — CLOSING
+   ========================================================================= */
+.closing-frame { justify-content: center; gap: 10px; background: var(--cream-2); }
+.ribbon-bow { width: 100px; z-index: 2; margin-bottom: -12px; animation: dropIn .6s cubic-bezier(.34,1.56,.64,1) both; }
+.closing-photo-wrap {
+  width: 85%; aspect-ratio: 4/3; overflow: hidden;
+  border-radius: 16px; border: 4px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,0.12); z-index: 1;
+}
+.closing-photo { width: 100%; height: 100%; object-fit: cover; }
+.closing-hearts {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #F4B9C7 3px, transparent 4px);
+  background-size: 20px 20px; opacity: .4;
+  pointer-events: none;
+}
+.closing-text-badge {
+  background: #fff; border: 2px solid var(--pink-line);
+  border-radius: 16px; padding: 10px 20px;
+  font-family: var(--font-hand); font-size: 16px; color: var(--pink-line);
+  text-align: center; white-space: pre-line; box-shadow: 3px 3px 0 var(--pink-soft);
+  z-index: 2;
+}
+
+/* ---------- SHARED NAV BUTTONS (FIXED AT BOTTOM RIGHT OF APP) ---------- */
+.next-fab, .restart-fab {
+  position: absolute; 
+  bottom: 16px; 
+  right: 16px; 
+  z-index: 10;
+  width: 44px; 
+  height: 44px; 
+  border-radius: 50%;
+  background: var(--navy-text); 
+  color: #fff; 
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25); 
+  transition: transform .15s;
+}
+.next-fab:active, .restart-fab:active { transform: scale(.9); }
+
+/* ---------- ANIMATIONS & KEYFRAMES ---------- */
+@keyframes dropIn { from { opacity: 0; transform: translateY(-30px) scale(.7);} to { opacity: 1; transform: translateY(0) scale(1);} }
+@keyframes shakeX { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-10px);} 40%{transform:translateX(10px);} 60%{transform:translateX(-8px);} 80%{transform:translateX(8px);} }
+@keyframes unlockZoom { to { opacity: 0; transform: scale(1.3); filter: blur(6px);} }
+@keyframes gentleSpin { from{transform:rotate(0);} to{transform:rotate(360deg);} }
+@keyframes bubbleIn { from{opacity:0; transform:scale(.6) translateY(10px);} to{opacity:1; transform:scale(1) translateY(0);} }
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.08);} }
+@keyframes cassetteSpin { from{filter:brightness(1);} 50%{filter:brightness(1.1);} to{filter:brightness(1);} }
+@keyframes popIn { to{opacity:1; transform:translateY(0) scale(1);} }
+
+.t-exit-fade { animation: tExitFade .45s ease forwards; }
+.t-enter-fade { animation: tEnterFade .5s ease forwards; }
+@keyframes tExitFade { to{opacity:0;} }
+@keyframes tEnterFade { from{opacity:0;} to{opacity:1;} }
+
+.t-exit-left { animation: tExitLeft .5s cubic-bezier(.4,0,.2,1) forwards; }
+.t-enter-right { animation: tEnterRight .5s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes tExitLeft { to{transform:translateX(-100%); opacity:.4;} }
+@keyframes tEnterRight { from{transform:translateX(100%); opacity:0;} to{transform:translateX(0); opacity:1;} }
+
+.t-exit-up { animation: tExitUp .5s cubic-bezier(.4,0,.2,1) forwards; }
+.t-enter-up { animation: tEnterUp .55s cubic-bezier(.2,.8,.3,1) forwards; }
+@keyframes tExitUp { to{transform:translateY(-100%); opacity:.5;} }
+@keyframes tEnterUp { from{transform:translateY(100%); opacity:0;} to{transform:translateY(0); opacity:1;} }
+
+.t-exit-iris { animation: tExitIris .55s ease forwards; }
+.t-enter-iris { animation: tEnterIris .6s ease forwards; }
+@keyframes tExitIris { to{clip-path: circle(0% at 50% 50%); opacity:.3;} }
+@keyframes tEnterIris { from{clip-path: circle(0% at 50% 50%);} to{clip-path: circle(100% at 50% 50%);} }
+
+.t-exit-flip { animation: tExitFlip .5s ease forwards; transform-style: preserve-3d; }
+.t-enter-flip { animation: tEnterFlip .55s ease forwards; transform-style: preserve-3d; }
+@keyframes tExitFlip { to{transform:perspective(900px) rotateY(-90deg); opacity:.3;} }
+@keyframes tEnterFlip { from{transform:perspective(900px) rotateY(90deg); opacity:0;} to{transform:perspective(900px) rotateY(0); opacity:1;} }
+
+.t-exit-scale { animation: tExitScale .4s ease forwards; }
+.t-enter-scale { animation: tEnterScale .5s cubic-bezier(.34,1.56,.64,1) forwards; }
+@keyframes tExitScale { to{transform:scale(.85); opacity:0;} }
+@keyframes tEnterScale { from{transform:scale(.85); opacity:0;} to{transform:scale(1); opacity:1;} }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
